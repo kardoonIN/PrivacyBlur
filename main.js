@@ -197,6 +197,9 @@ function install(image, name, masks = []) {
   $("filename").textContent = name;
   $("size").textContent = image.width + " × " + image.height + " px";
   $("sample").hidden = !masks.length;
+  $("clear").hidden = !!masks.length;
+  $("phrase").value = "";
+  $("custom").open = false;
   $("status").textContent = masks.length
     ? "Sample masks applied. Review before sharing."
     : "Scan or draw masks. Always check for missed details.";
@@ -362,6 +365,10 @@ window.addEventListener("paste", (e) => {
     openFile(e.clipboardData.files[0]);
 });
 window.onkeydown = (e) => {
+  if (e.target === $("phrase")) {
+    if (e.key === "Enter") $("scan").click();
+    return;
+  }
   if (document.querySelector("dialog[open]")) return;
   if (e.ctrlKey || e.metaKey) {
     if (e.key.toLowerCase() === "z") {
@@ -409,16 +416,19 @@ $("box").onsubmit = (e) => {
   add(a);
   $("coords").close();
 };
+function setScanning(busy) {
+  scanning = busy;
+  for (const id of ["scan", "copy", "save", "phrase"]) $(id).disabled = busy;
+}
 $("scan").onclick = async () => {
   if (scanning) return;
   const id = version;
-  scanning = true;
-  $("scan").disabled = true;
+  setScanning(true);
   const status = (s) => {
     if (id === version) $("status").textContent = s;
   };
   try {
-    const result = await detect(src, status);
+    const result = await detect(src, status, $("phrase").value);
     if (id !== version) return;
     const fresh = result.areas.filter(
       (a) =>
@@ -446,11 +456,18 @@ $("scan").onclick = async () => {
   } catch {
     status("Scan failed. Draw over sensitive details manually.");
   } finally {
-    scanning = false;
-    $("scan").disabled = false;
+    setScanning(false);
   }
 };
 function output() {
+  if (scanning) return;
+  const uncovered = areas.length - active().length;
+  if (
+    active().length &&
+    uncovered &&
+    !confirm(uncovered + " unchecked areas may be visible. Continue?")
+  )
+    return;
   if (
     !active().length &&
     !confirm("No masks are active. Share the unredacted image?")
@@ -500,4 +517,21 @@ $("copy").onclick = async () => {
 $("help").setAttribute("aria-label", "How it works");
 icons();
 const demo = await ticket();
-install(demo.canvas, "boarding-pass.png", demo.areas);
+function resetDemo() {
+  loading++;
+  install(demo.canvas, "boarding-pass.png", structuredClone(demo.areas));
+}
+$("clear").onclick = () => {
+  if (confirm("Remove this image and its edit history from the editor?"))
+    resetDemo();
+};
+$("link").onclick = async () => {
+  const url = document.querySelector('link[rel="canonical"]').href;
+  try {
+    await navigator.clipboard.writeText(url);
+    toast("Tool link copied. Your image is not included.");
+  } catch {
+    prompt("Copy the public tool link", url);
+  }
+};
+resetDemo();

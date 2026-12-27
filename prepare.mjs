@@ -44,3 +44,5 @@ for (let pkg of [
   if (path) notices += pkg + "\n" + readFileSync(root + path, "utf8") + "\n\n";
 }
 writeFileSync("public/ocr/notices.txt", notices);
+
+copyFileSync("preview.png", "public/preview.png");

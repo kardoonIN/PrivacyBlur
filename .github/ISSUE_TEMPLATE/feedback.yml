@@ -1,0 +1,20 @@
+name: Feedback or bug report
+description: Tell us what you tried using fictional examples.
+body:
+  - type: markdown
+    attributes:
+      value: This report is public. Use made-up data. Never attach personal screenshots, credentials or private details.
+  - type: textarea
+    id: workflow
+    attributes:
+      label: What were you trying to cover?
+      placeholder: I tried hiding a project code repeated across several lines.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened and what would help?
+      description: For a bug, include browser, steps and a fictional example.
+    validations:
+      required: true

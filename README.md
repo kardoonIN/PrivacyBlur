@@ -10,9 +10,11 @@ Cover private details in screenshots before sharing them. Open a PNG, JPEG or We
 
 1. Hold **Hold to reveal** on the fictional boarding pass to compare the original and the redacted preview.
 2. Open, paste or drop your own screenshot. A new image replaces the current edits.
-3. Select **Detect sensitive data** to look for QR codes and English text patterns. Review the checked areas. Detection can miss private details or cover too much.
+3. Select **Detect sensitive data** to look for QR codes and English text patterns. For a repeated name or project code, expand **Also find a name or phrase** before scanning. Each recognized line containing that phrase gets a mask. Matching ignores case. Review the checked areas. Detection can miss private details or cover too much.
 4. Draw a rectangle over anything else. Use **Add by coordinates** for exact pixel boundaries. Zoom with + and −, and select the percentage to fit the image.
 5. Choose **Solid** for private data. Check the result and export a PNG or copy to the clipboard.
+
+**Clear image** returns to the sample and resets edit history. This leaves your original files, downloads and system clipboard alone. **Copy tool link** copies only the public app address. Use [Give feedback](https://github.com/kardoonIN/PrivacyBlur/issues/new/choose) to report missed patterns with fictional data.
 
 Press D to draw, H to pan, Ctrl/Command+Z to undo and Ctrl/Command+Shift+Z to redo.
 

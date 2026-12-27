@@ -40,6 +40,9 @@ try {
   await p.addInitScript(() => {
     Object.defineProperty(navigator, "clipboard", {
       value: {
+        writeText: async (text) => {
+          window.toolLink = text;
+        },
         write: async (items) => {
           window.testPng = await items[0].getType("image/png");
         },
@@ -114,6 +117,15 @@ try {
   });
   await p.getByText("test.png").waitFor();
   await count(0);
+  await p.click("#custom summary");
+  await p.fill("#phrase", "example.com");
+  await click("scan");
+  assert(await p.isDisabled("#save"));
+  assert(await p.isDisabled("#copy"));
+  await p.waitForSelector("#scan:enabled", { timeout: 100000 });
+  assert.match(await p.innerText("#areas"), /Custom match/);
+  await click("undo");
+  await p.fill("#phrase", "");
   await click("scan");
   await p.waitForSelector("#scan:enabled", { timeout: 100000 });
   const labels = await p.innerText("#areas");
@@ -197,6 +209,24 @@ try {
     window.dispatchEvent(new DragEvent("drop", { dataTransfer: dt }));
   });
   await p.getByText("Cannot read this image. Try another file.").waitFor();
+  await click("link");
+  assert.equal(
+    await p.evaluate(() => window.toolLink),
+    "https://kardoonin.github.io/PrivacyBlur/",
+  );
+  p.once("dialog", (dialog) => dialog.accept());
+  await click("clear");
+  await count(3);
+  assert(await p.isDisabled("#undo"));
+  assert(await p.isHidden("#clear"));
+  await p.locator(".area input").first().click();
+  let warned = false;
+  p.once("dialog", (dialog) => {
+    warned = dialog.message().includes("unchecked");
+    return dialog.dismiss();
+  });
+  await click("save");
+  assert(warned);
   for (const width of [320, 390, 768, 1024]) {
     await p.setViewportSize({ width, height: 760 });
     assert(

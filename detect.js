@@ -32,7 +32,9 @@ export function clip(a, w, h) {
     h: Math.min(h, Math.ceil(a.y + a.h)) - y,
   };
 }
-export async function detect(src, status) {
+export async function detect(src, status, phrase = "") {
+  const normalize = (text) => text.trim().replace(/\s+/g, " ").toLowerCase();
+  const query = normalize(phrase);
   const surface = document.createElement("canvas");
   const scale = Math.min(2, 2400 / Math.max(src.width, src.height));
   surface.width = Math.ceil(src.width * scale);
@@ -122,7 +124,10 @@ export async function detect(src, status) {
       for (const block of data.blocks || [])
         for (const p of block.paragraphs)
           for (const line of p.lines) {
-            const label = classify(line.text);
+            const label =
+              query && normalize(line.text).includes(query)
+                ? "Custom match"
+                : classify(line.text);
             if (label) {
               const { x0, y0, x1, y1 } = line.bbox;
               cover(x0, y0, x1, y1, label, Math.max(9, (y1 - y0) * 0.3));

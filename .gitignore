@@ -3,3 +3,4 @@ dist/
 public/ocr/
 *.log
 test-results/
+public/preview.png

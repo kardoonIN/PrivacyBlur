@@ -486,3 +486,47 @@ dialog p {
     width: 15px;
   }
 }
+#custom {
+  margin-top: 14px;
+  font-size: 13px;
+  color: #51565a;
+}
+#custom summary {
+  cursor: pointer;
+  display: list-item;
+  padding: 5px 0;
+}
+#custom label {
+  display: block;
+  margin: 8px 0;
+}
+#phrase {
+  border: 1px solid #949897;
+  border-radius: 7px;
+  font-size: 16px;
+  padding: 9px;
+  width: 100%;
+}
+#custom + #scan {
+  margin-top: 11px;
+}
+.links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+.links a,
+.links button {
+  border: 0;
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-size: 13px;
+  padding: 0;
+}
+@media (max-width: 460px) {
+  .foot:has(#clear:not([hidden])) #size {
+    display: none;
+  }
+}

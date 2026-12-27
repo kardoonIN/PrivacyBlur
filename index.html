@@ -9,6 +9,24 @@
       content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; worker-src 'self' blob:; connect-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'"
     />
     <title>PrivacyBlur — Redact screenshots locally</title>
+    <link rel="canonical" href="https://kardoonin.github.io/PrivacyBlur/" />
+    <meta
+      property="og:title"
+      content="PrivacyBlur — Redact screenshots locally"
+    />
+    <meta
+      property="og:description"
+      content="Cover names, emails and QR codes in screenshots. Try a fictional boarding pass without uploading a file or creating an account."
+    />
+    <meta
+      property="og:image"
+      content="https://kardoonin.github.io/PrivacyBlur/preview.png"
+    />
+    <meta
+      property="og:url"
+      content="https://kardoonin.github.io/PrivacyBlur/"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="description"
       content="Find sensitive text and QR codes in screenshots, draw opaque masks and save a flattened PNG. Your images stay in the browser."
@@ -90,12 +108,25 @@
             ></canvas>
           </div>
           <div class="foot">
-            <span id="size"></span
-            ><button id="peek"><i data-lucide="eye"></i>Hold to reveal</button>
+            <span id="size"></span>
+            <button id="clear" hidden>Clear image</button>
+            <button id="peek"><i data-lucide="eye"></i>Hold to reveal</button>
           </div>
         </section>
         <aside>
           <h1>Redactions <span id="count"></span></h1>
+          <details id="custom">
+            <summary>Also find a name or phrase</summary>
+            <label for="phrase">Cover matching lines in the next scan</label>
+            <input
+              id="phrase"
+              maxlength="100"
+              autocomplete="off"
+              spellcheck="false"
+              autocorrect="off"
+              placeholder="e.g. Alex Chen"
+            />
+          </details>
           <button id="scan">
             <i data-lucide="scan-line"></i><span>Detect sensitive data</span>
           </button>
@@ -122,6 +153,15 @@
       <div class="hint">
         Drop a screenshot, paste from your clipboard, or open an image. PNG,
         JPEG or WebP.
+        <div class="links">
+          <button id="link">Copy tool link</button>
+          <a
+            href="https://github.com/kardoonIN/PrivacyBlur/issues/new/choose"
+            target="_blank"
+            rel="noopener"
+            >Give feedback</a
+          >
+        </div>
       </div>
     </main>
     <dialog id="guide">
