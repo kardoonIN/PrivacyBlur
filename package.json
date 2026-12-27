@@ -1,0 +1,26 @@
+{
+  "name": "privacyblur",
+  "version": "1.0.0",
+  "description": "On-device screenshot redaction with English OCR and QR detection",
+  "scripts": {
+    "test": "node test.mjs",
+    "build": "node prepare.mjs && vite build --base=./",
+    "dev": "node prepare.mjs && vite"
+  },
+  "keywords": [],
+  "author": "kardoonIN",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@tesseract.js-data/eng": "^1.0.0",
+    "jsqr": "^1.4.0",
+    "lucide": "^1.96.0",
+    "qrcode": "^1.5.4",
+    "tesseract.js": "^6.0.1"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3",
+    "vite": "^8.4.6"
+  }
+}
